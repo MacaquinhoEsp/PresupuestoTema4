@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .gastos-container {
+            margin-top: 20px;
+        }
+        .gasto-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .gasto-item h3 {
+            margin-top: 0;
+        }
+        .etiquetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .etiqueta {
+            background-color: #e0e0e0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button.eliminar {
+            background-color: #dc3545;
+        }
+        button.eliminar:hover {
+            background-color: #c82333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestor de Gastos</h1>
+    
+    <!-- Formulario para seleccionar usuario -->
+    <div class="form-container">
+        <h2>Seleccionar Usuario</h2>
+        <form id="formUsuario">
+            <input type="text" id="inputUsuario" placeholder="Nombre de usuario" required>
+            <button type="submit">Cargar Gastos</button>
+        </form>
+    </div>
+
+    <!-- Formulario para añadir gasto -->
+    <div class="form-container">
+        <h2>Añadir Nuevo Gasto</h2>
+        <form id="formGasto">
+            <input type="text" id="descripcion" placeholder="Descripción" required>
+            <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+            <input type="date" id="fecha" required>
+            <input type="text" id="etiquetas" placeholder="Etiquetas (separadas por comas)">
+            <button type="submit">Añadir Gasto</button>
+        </form>
+    </div>
+
+    <!-- Lista de gastos -->
+    <div class="gastos-container">
+        <h2>Gastos de <span id="nombreUsuarioActual">-</span></h2>
+        <div id="listaGastos"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
